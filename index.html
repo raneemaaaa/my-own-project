@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validation + Image</title>
+
+    <script>
+
+        function hello() {
+
+            var name = prompt("Enter your name:");
+
+            name = name.toUpperCase();
+
+            alert("HELLO " + name);
+        }
+
+        
+        function makeBigger(x) {
+            x.style.height = "100px";
+            x.style.width = "60px";
+        }
+
+        function makeSmaller(x) {
+            x.style.height = "32px";
+            x.style.width = "32px";
+        }
+
+        
+        function compareLoops() {
+
+            var result = "FOR LOOP:<br>";
+
+            for (var i = 1; i <= 3; i++) {
+                result += i + "<br>";
+            }
+
+            result += "<br>WHILE LOOP:<br>";
+
+            var j = 1;
+            while (j <= 3) {
+                result += j + "<br>";
+                j++;
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+
+        
+        function searchProduct() {
+
+            var necklace = 1;
+            var chocolates = 2;
+            var toy = 3;
+
+            var product = prompt("Please enter search product", "");
+
+            if (product == "necklace") {
+                document.getElementById("searchResult").innerHTML =
+                    "Item found. Catalogue number " + necklace;
+            }
+            else if (product == "chocolates") {
+                document.getElementById("searchResult").innerHTML =
+                    "Item found. Catalogue number " + chocolates;
+            }
+            else {
+                document.getElementById("searchResult").innerHTML =
+                    "Item found. Catalogue number " + toy;
+            }
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <input type="button" onclick="hello()" value="Click here!">
+
+    <br><br>
+
+    <form action="validation_blank_field.asp" method="post">
+        Forename:
+        <input type="text" name="forename" required>
+        <input type="submit" value="Submit">
+    </form>
+
+    <br><br>
+
+    <button onclick="compareLoops()">Compare For & While</button>
+
+    <p id="output"></p>
+
+    <br><br>
+
+    <button onclick="searchProduct()">Search Product</button>
+
+    <p id="searchResult"></p>
+
+    <br><br>
+
+    <img src="OIP.webp"
+         alt="1"
+         height="32"
+         width="32"
+         onmouseover="makeBigger(this)"
+         onmouseout="makeSmaller(this)">
+
+</body>
+</html>
